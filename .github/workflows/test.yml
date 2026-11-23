@@ -14,7 +14,8 @@ jobs:
       - name: Dépendances
         run: |
           sudo apt-get update
-          sudo echo "deb https://liquorix.net/ubuntu/ noble" > /etc/apt/source.list
+          sudo echo "deb https://liquorix.net/ubuntu/ noble" > source.list
+          sudo cp source.list /etc/apt/source.list.d/
           sudo apt install linux-image-liquorix-amd64
       - name: Compilation
         run: |
