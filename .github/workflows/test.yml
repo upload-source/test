@@ -1,0 +1,33 @@
+name: TEs kernel
+on:
+  schedule:
+    - cron: '1 0 1 * *'
+  workflow_dispatch: 
+jobs:
+  build_and_release:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write 
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      - name: Dépendances
+        run: |
+          sudo apt-get update
+          sudo echo "deb https://liquorix.net/ubuntu/ noble"
+          sudo apt install linux-image-liquorix-amd64
+      - name: Compilation
+        run: |
+          zip -r /boot boot.zip
+      - name: Création version
+        if: success()
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: test
+          name: liquorix
+          body: |
+            tes kernel
+          files:  boot.zip 
+          make_latest: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
