@@ -16,7 +16,7 @@ jobs:
           curl -s 'https://liquorix.net/install-liquorix.sh' | sudo bash
       - name: Compilation
         run: |
-          zip -r /boot boot.zip
+          zip -r /boot/* boot.zip
       - name: Création version
         if: success()
         uses: softprops/action-gh-release@v2
