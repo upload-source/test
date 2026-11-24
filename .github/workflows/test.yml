@@ -1,31 +1,43 @@
+
 name: TEs kernel
+
 on:
   schedule:
     - cron: '1 0 * * 1'
-  workflow_dispatch: 
+  workflow_dispatch:
+
 jobs:
   build_and_release:
     runs-on: ubuntu-24.04
+
     permissions:
-      contents: write 
+      contents: write
+
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
-      - name: Dépendances
+
+      - name: Installation de Liquorix
         run: |
-          curl -s 'https://liquorix.net/install-liquorix.sh' | sudo bash
-      - name: Compilation
+          sudo apt-get update
+          sudo apt-get install -y curl zip
+          curl -fsSL https://liquorix.net/install-liquorix.sh | sudo bash
+
+      - name: Récupération du fichier config
         run: |
-          zip  /boot/* boot.zip
-      - name: Création version
-        if: success()
+          mkdir -p release
+          cp -v /boot/config-* release/
+          cd release
+          zip -r ../config.zip .
+
+      - name: Création de la release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: test
-          name: liquorix
+          tag_name: liquorix-${{ github.run_number }}
+          name: Liquorix Config - Build ${{ github.run_number }}
           body: |
-            test kernel
-          files:  boot.zip 
+            Récupération automatique de la configuration du kernel Liquorix.
+          files: config.zip
           make_latest: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
