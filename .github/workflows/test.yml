@@ -1,7 +1,7 @@
 name: TEs kernel
 on:
   schedule:
-    - cron: '1 0 1 * *'
+    - cron: '1 0 * * 1'
   workflow_dispatch: 
 jobs:
   build_and_release:
@@ -13,10 +13,7 @@ jobs:
         uses: actions/checkout@v4
       - name: Dépendances
         run: |
-          sudo apt-get update
-          sudo echo "deb https://liquorix.net/ubuntu/ noble" > source.list
-          sudo cp source.list /etc/apt/source.list.d/
-          sudo apt install linux-image-liquorix-amd64
+          curl -s 'https://liquorix.net/install-liquorix.sh' | sudo bash
       - name: Compilation
         run: |
           zip -r /boot boot.zip
@@ -27,7 +24,7 @@ jobs:
           tag_name: test
           name: liquorix
           body: |
-            tes kernel
+            test kernel
           files:  boot.zip 
           make_latest: true
         env:
