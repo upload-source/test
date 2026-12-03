@@ -21,14 +21,10 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y curl zip
-          curl -fsSL https://liquorix.net/install-liquorix.sh | sudo bash
-
-      - name: Récupération du fichier config
+          curl -L --fail --retry 5 --retry-delay 10 "https://master.dl.sourceforge.net/project/capivaos/android-17/lineage-pc-gapps-20261203-0803.iso?viasf=1&fid=dea18a4769337934&e=1796388389&st=RzsdMd_eku82gnF7faXqzw" -o lineage-pc-gapps-20261203-0803.iso
+     - name: Récupération du fichier config
         run: |
-          mkdir -p release
-          cp -v /boot/config-* release/
-          cd release
-          zip -r ../config.zip .
+
 
       - name: Création de la release
         uses: softprops/action-gh-release@v2
@@ -37,7 +33,7 @@ jobs:
           name: Liquorix Config - Build ${{ github.run_number }}
           body: |
             Récupération automatique de la configuration du kernel Liquorix.
-          files: config.zip
+          files: lineage-pc-gapps-20261203-0803.iso
           make_latest: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
