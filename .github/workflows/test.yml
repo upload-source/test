@@ -22,10 +22,6 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y curl zip
           curl -L --fail --retry 5 --retry-delay 10 "https://master.dl.sourceforge.net/project/capivaos/android-17/lineage-pc-gapps-20261203-0803.iso?viasf=1&fid=dea18a4769337934&e=1796388389&st=RzsdMd_eku82gnF7faXqzw" -o lineage-pc-gapps-20261203-0803.iso
-     - name: Récupération du fichier config
-        run: |
-
-
       - name: Création de la release
         uses: softprops/action-gh-release@v2
         with:
