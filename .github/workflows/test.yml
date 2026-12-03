@@ -19,7 +19,7 @@ jobs:
       - name: téléchargement 
         run: |
           sudo apt-get update
-          sudo apt-get install -y curl zip
+          sudo apt-get install -y wget zstd
           wget -tries=100 -O lineage-pc-microg-20261203-0803.iso "https://sf-eu-introserv-3.dl.sourceforge.net/project/capivaos/android-17/lineage-pc-microg-20261203-0803.iso?viasf=1&fid=d4e44bb18ad73459&e=1796390701&st=n5UIfnCALqFyFGDwW9EBpw"
           zstd --ultra -v -22 lineage-pc-microg-20261203-0803.iso
       - name: release iso
