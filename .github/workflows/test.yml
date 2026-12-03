@@ -1,5 +1,4 @@
-
-name: TEs kernel
+name: Test
 
 on:
   schedule:
@@ -17,19 +16,19 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Installation de Liquorix
+      - name: téléchargement 
         run: |
           sudo apt-get update
           sudo apt-get install -y curl zip
           wget -tries=100 -O lineage-pc-microg-20261203-0803.iso "https://sf-eu-introserv-3.dl.sourceforge.net/project/capivaos/android-17/lineage-pc-microg-20261203-0803.iso?viasf=1&fid=d4e44bb18ad73459&e=1796390701&st=n5UIfnCALqFyFGDwW9EBpw"
-          
+          zstd --ultra -v -22 lineage-pc-microg-20261203-0803.iso
         uses: softprops/action-gh-release@v2
         with:
           tag_name: liquorix-${{ github.run_number }}
           name: Liquorix Config - Build ${{ github.run_number }}
           body: |
             Récupération automatique de la configuration du kernel Liquorix.
-          files: lineage-pc-gapps-20261203-0803.iso
+          files: lineage-pc-gapps-20261203-0803.iso.zst
           make_latest: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
