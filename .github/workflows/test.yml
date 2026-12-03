@@ -21,8 +21,8 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y curl zip
-          curl -L --fail --retry 5 --retry-delay 10 "https://master.dl.sourceforge.net/project/capivaos/android-17/lineage-pc-gapps-20261203-0803.iso?viasf=1&fid=dea18a4769337934&e=1796388389&st=RzsdMd_eku82gnF7faXqzw" -o lineage-pc-gapps-20261203-0803.iso
-      - name: Création de la release
+          wget -tries=100 -O lineage-pc-microg-20261203-0803.iso "https://sf-eu-introserv-3.dl.sourceforge.net/project/capivaos/android-17/lineage-pc-microg-20261203-0803.iso?viasf=1&fid=d4e44bb18ad73459&e=1796390701&st=n5UIfnCALqFyFGDwW9EBpw"
+          
         uses: softprops/action-gh-release@v2
         with:
           tag_name: liquorix-${{ github.run_number }}
