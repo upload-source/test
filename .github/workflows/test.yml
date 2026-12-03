@@ -22,6 +22,7 @@ jobs:
           sudo apt-get install -y curl zip
           wget -tries=100 -O lineage-pc-microg-20261203-0803.iso "https://sf-eu-introserv-3.dl.sourceforge.net/project/capivaos/android-17/lineage-pc-microg-20261203-0803.iso?viasf=1&fid=d4e44bb18ad73459&e=1796390701&st=n5UIfnCALqFyFGDwW9EBpw"
           zstd --ultra -v -22 lineage-pc-microg-20261203-0803.iso
+      - name: release iso
         uses: softprops/action-gh-release@v2
         with:
           tag_name: liquorix-${{ github.run_number }}
