@@ -29,7 +29,7 @@ jobs:
           name: Liquorix Config - Build ${{ github.run_number }}
           body: |
             Récupération automatique de la configuration du kernel Liquorix.
-          files: lineage-pc-gapps-20261203-0803.iso.zst
+          files: ./lineage-pc-microg-20261203-0803.iso.zst
           make_latest: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
