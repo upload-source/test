@@ -1,4 +1,5 @@
-name: Test
+
+name: LineageOS MicroG
 
 on:
   schedule:
@@ -16,20 +17,102 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: téléchargement 
+      - name: Installer dépendances
         run: |
           sudo apt-get update
-          sudo apt-get install -y wget zstd
-          wget -tries=100 -O lineage-pc-microg-20261203-0803.iso "https://sf-eu-introserv-3.dl.sourceforge.net/project/capivaos/android-17/lineage-pc-microg-20261203-0803.iso?viasf=1&fid=d4e44bb18ad73459&e=1796390701&st=n5UIfnCALqFyFGDwW9EBpw"
-          zstd --ultra -v -22 lineage-pc-microg-20261203-0803.iso
-      - name: release iso
+          sudo apt-get install -y wget zstd python3
+
+      - name: Rechercher la dernière ISO MicroG
+        id: latest
+        run: |
+          python3 - <<'PY'
+          import json
+          import re
+          import urllib.request
+          import os
+
+          url = "https://sourceforge.net/projects/capivaos/files/android-17/?format=json"
+
+          request = urllib.request.Request(
+              url,
+              headers={"User-Agent": "Mozilla/5.0"}
+          )
+
+          with urllib.request.urlopen(request, timeout=60) as response:
+              data = json.load(response)
+
+          pattern = re.compile(
+              r'^lineage-pc-microg-(\d{8}-\d{4})\.iso$'
+          )
+
+          versions = set()
+
+          def scan(obj):
+              if isinstance(obj, dict):
+                  for value in obj.values():
+                      scan(value)
+              elif isinstance(obj, list):
+                  for value in obj:
+                      scan(value)
+              elif isinstance(obj, str):
+                  for match in pattern.finditer(obj):
+                      versions.add(match.group(1))
+
+          scan(data)
+
+          if not versions:
+              raise SystemExit("ERREUR : aucune ISO MicroG trouvée")
+
+          latest = max(versions)
+
+          filename = f"lineage-pc-microg-{latest}.iso"
+
+          print(f"Version MicroG sélectionnée : {filename}")
+
+          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+              output.write(f"filename={filename}\n")
+              output.write(f"version={latest}\n")
+          PY
+
+      - name: Télécharger la dernière ISO
+        run: |
+          URL="https://sourceforge.net/projects/capivaos/files/android-17/${{ steps.latest.outputs.filename }}/download"
+
+          wget --tries=100 \
+            --retry-connrefused \
+            --waitretry=10 \
+            --timeout=60 \
+            -O "${{ steps.latest.outputs.filename }}" \
+            "$URL"
+
+          test -s "${{ steps.latest.outputs.filename }}"
+
+          ls -lh "${{ steps.latest.outputs.filename }}"
+
+      - name: Compresser en Zstandard
+        run: |
+          zstd -k -T0 -19 -v \
+            "${{ steps.latest.outputs.filename }}"
+
+          ls -lh *.iso*
+
+      - name: Publier Release GitHub
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: liquorix-${{ github.run_number }}
-          name: Liquorix Config - Build ${{ github.run_number }}
+          tag_name: lineage-microg-${{ steps.latest.outputs.version }}
+          name: LineageOS MicroG ${{ steps.latest.outputs.version }}
           body: |
-            Récupération automatique de la configuration du kernel Liquorix.
-          files: ./lineage-pc-microg-20261203-0803.iso.zst
+            Téléchargement automatique de la dernière ISO
+            LineageOS PC MicroG disponible sur SourceForge.
+
+            Version : ${{ steps.latest.outputs.version }}
+
+            Fichiers :
+            - ISO originale
+            - ISO compressée Zstandard
+          files: |
+            ${{ steps.latest.outputs.filename }}
+            ${{ steps.latest.outputs.filename }}.zst
           make_latest: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
