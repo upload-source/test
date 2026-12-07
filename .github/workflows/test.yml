@@ -28,22 +28,22 @@ jobs:
             --retry-connrefused \
             --waitretry=10 \
             --timeout=60 \
-            -O "${{ steps.latest.outputs.filename }}" \
+            -O "lineage-24.0-20261017-VANILLA-waydroid_x86_64-system.zip" \
             "$URL"
 
-          test -s "${{ steps.latest.outputs.filename }}"
+          test -s "lineage-24.0-20261017-VANILLA-waydroid_x86_64-system.zip"
 
-          ls -lh "${{ steps.latest.outputs.filename }}"
+          ls -lh "lineage-24.0-20261017-VANILLA-waydroid_x86_64-system.zip"
       - name: Publier Release GitHub
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: lineage-microg-${{ steps.latest.outputs.version }}
-          name: LineageOS MicroG ${{ steps.latest.outputs.version }}
+          tag_name: lineage-microg
+          name: LineageOS MicroG
           body: |
             Téléchargement automatique de la dernière ISO
             LineageOS PC MicroG disponible sur SourceForge.
 
-            Version : ${{ steps.latest.outputs.version }}
+            Version : 17
 
             Fichiers :
             - ISO originale
