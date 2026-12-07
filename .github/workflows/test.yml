@@ -21,63 +21,9 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y wget zstd python3
-
-      - name: Rechercher la dernière ISO MicroG
-        id: latest
-        run: |
-          python3 - <<'PY'
-          import json
-          import re
-          import urllib.request
-          import os
-
-          url = "https://sourceforge.net/projects/capivaos/files/android-17/?format=json"
-
-          request = urllib.request.Request(
-              url,
-              headers={"User-Agent": "Mozilla/5.0"}
-          )
-
-          with urllib.request.urlopen(request, timeout=60) as response:
-              data = json.load(response)
-
-          pattern = re.compile(
-              r'^lineage-pc-microg-(\d{8}-\d{4})\.iso$'
-          )
-
-          versions = set()
-
-          def scan(obj):
-              if isinstance(obj, dict):
-                  for value in obj.values():
-                      scan(value)
-              elif isinstance(obj, list):
-                  for value in obj:
-                      scan(value)
-              elif isinstance(obj, str):
-                  for match in pattern.finditer(obj):
-                      versions.add(match.group(1))
-
-          scan(data)
-
-          if not versions:
-              raise SystemExit("ERREUR : aucune ISO MicroG trouvée")
-
-          latest = max(versions)
-
-          filename = f"lineage-pc-microg-{latest}.iso"
-
-          print(f"Version MicroG sélectionnée : {filename}")
-
-          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
-              output.write(f"filename={filename}\n")
-              output.write(f"version={latest}\n")
-          PY
-
       - name: Télécharger la dernière ISO
         run: |
-          URL="https://sourceforge.net/projects/capivaos/files/android-17/${{ steps.latest.outputs.filename }}/download"
-
+          URL="https://deac-fra.dl.sourceforge.net/project/waydroid-atv/images/system/waydroid_x86_64/lineage-24.0-20261017-VANILLA-waydroid_x86_64-system.zip?viasf=1&fid=232a5580b8a9a00d&e=1796729902&st=R6NTkKBCNm2Zqv65F0MDXg"
           wget --tries=100 \
             --retry-connrefused \
             --waitretry=10 \
@@ -88,14 +34,6 @@ jobs:
           test -s "${{ steps.latest.outputs.filename }}"
 
           ls -lh "${{ steps.latest.outputs.filename }}"
-
-      - name: Compresser en Zstandard
-        run: |
-          zstd -k -T0 -19 -v \
-            "${{ steps.latest.outputs.filename }}"
-
-          ls -lh *.iso*
-
       - name: Publier Release GitHub
         uses: softprops/action-gh-release@v2
         with:
@@ -110,9 +48,7 @@ jobs:
             Fichiers :
             - ISO originale
             - ISO compressée Zstandard
-          files: |
-            ${{ steps.latest.outputs.filename }}
-            ${{ steps.latest.outputs.filename }}.zst
+          files: ./lineage-24.0-20261017-VANILLA-waydroid_x86_64-system.zip
           make_latest: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
