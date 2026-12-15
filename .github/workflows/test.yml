@@ -31,9 +31,9 @@ jobs:
             -O "lineage-24.0-20260926-MAINLINE-waydroid_x86_64-vendor.zip" \
             "$URL"
 
-          test -s "lineage-24.0-20260926-VANILLA-waydroid_x86_64-system.zip"
+          test -s "lineage-24.0-20260926-MAINLINE-waydroid_x86_64-vendor.zip"
 
-          ls -lh "lineage-24.0-20260926-VANILLA-waydroid_x86_64-system.zip"
+          ls -lh "lineage-24.0-20260926-MAINLINE-waydroid_x86_64-vendor.zip"
       - name: Publier Release GitHub
         uses: softprops/action-gh-release@v2
         with:
@@ -48,7 +48,7 @@ jobs:
             Fichiers :
             - ISO originale
             - ISO compressée Zstandard
-          files: ./lineage-24.0-20260926-VANILLA-waydroid_x86_64-system.zip
+          files: ./lineage-24.0-20260926-MAINLINE-waydroid_x86_64-vendor.zip
           make_latest: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
