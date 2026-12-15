@@ -23,17 +23,17 @@ jobs:
           sudo apt-get install -y wget zstd
       - name: Télécharger la dernière ISO
         run: |
-          URL="https://master.dl.sourceforge.net/project/waydroid-atv/images/system/waydroid_x86_64/lineage-23.0-20260518-VANILLA-waydroid_x86_64-system.zip?viasf=1&fid=397b7d33049f5714&e=1797423181&st=EqpQqxzFaACXyGRph-mDig"
+          URL="https://master.dl.sourceforge.net/project/waydroid-atv/images/system/waydroid_x86_64/lineage-24.0-20260926-VANILLA-waydroid_x86_64-system.zip?viasf=1&fid=771282c43b39faa4&e=1797423092&st=hgG94nb6NfoDFi25sdSGKQ"
           wget --tries=100 \
             --retry-connrefused \
             --waitretry=10 \
             --timeout=60 \
-            -O "lineage-23.0-20260518-VANILLA-waydroid_x86_64-system.zip" \
+            -O "lineage-24.0-20260926-VANILLA-waydroid_x86_64-system.zip" \
             "$URL"
 
           test -s "lineage-23.0-20260518-VANILLA-waydroid_x86_64-system.zip"
 
-          ls -lh "lineage-23.0-20260518-VANILLA-waydroid_x86_64-system.zip"
+          ls -lh "lineage-24.0-20260926-VANILLA-waydroid_x86_64-system.zip"
       - name: Publier Release GitHub
         uses: softprops/action-gh-release@v2
         with:
@@ -48,7 +48,7 @@ jobs:
             Fichiers :
             - ISO originale
             - ISO compressée Zstandard
-          files: ./lineage-23.0-20260518-VANILLA-waydroid_x86_64-system.zip
+          files: ./lineage-24.0-20260926-VANILLA-waydroid_x86_64-system.zip
           make_latest: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
