@@ -31,7 +31,7 @@ jobs:
             -O "lineage-24.0-20260926-MAINLINE-waydroid_x86_64-vendor.zip" \
             "$URL"
 
-          test -s "lineage-23.0-20260518-VANILLA-waydroid_x86_64-system.zip"
+          test -s "lineage-24.0-20260926-VANILLA-waydroid_x86_64-system.zip"
 
           ls -lh "lineage-24.0-20260926-VANILLA-waydroid_x86_64-system.zip"
       - name: Publier Release GitHub
