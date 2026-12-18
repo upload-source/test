@@ -1,5 +1,4 @@
-
-name: LineageOS MicroG
+name: Test
 
 on:
   schedule:
@@ -14,38 +13,23 @@ jobs:
       contents: write
 
     steps:
-      - name: Installer dépendances
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: téléchargement 
         run: |
           sudo apt-get update
           sudo apt-get install -y wget zstd
-      - name: Télécharger la dernière ISO
-        run: |
-          URL="https://master.dl.sourceforge.net/project/waydroid-atv/images/old-releases/lineage-20.0-20250913-UNOFFICIAL-WayDroidATV_x86_64-minigbm.zip?viasf=1&fid=5d1e7aaf577cf87b&e=1797581029&st=I4_yLf5IiAAnDsAp5M97VQ"
-          wget --tries=100 \
-            --retry-connrefused \
-            --waitretry=10 \
-            --timeout=60 \
-            -O "lineage-20.0-20250913-UNOFFICIAL-WayDroidATV_x86_64-minigbm.zip" \
-            "$URL"
-
-          test -s "lineage-20.0-20250913-UNOFFICIAL-WayDroidATV_x86_64-minigbm.zip"
-
-          ls -lh "lineage-20.0-20250913-UNOFFICIAL-WayDroidATV_x86_64-minigbm.zip"
-      - name: Publier Release GitHub
+          wget -tries=100 -O lineage-pc-microg-20261203-0803.iso "https://sf-eu-introserv-3.dl.sourceforge.net/project/capivaos/android-17/lineage-pc-microg-20261203-0803.iso?viasf=1&fid=d4e44bb18ad73459&e=1796390701&st=n5UIfnCALqFyFGDwW9EBpw"
+          zstd --ultra -v -22 lineage-pc-microg-20261203-0803.iso
+      - name: release iso
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: lineage-microg-1
-          name: LineageOS MicroG
+          tag_name: liquorix-${{ github.run_number }}
+          name: Liquorix Config - Build ${{ github.run_number }}
           body: |
-            Téléchargement automatique de la dernière ISO
-            LineageOS PC MicroG disponible sur SourceForge.
-
-            Version : 17
-
-            Fichiers :
-            - ISO originale
-            - ISO compressée Zstandard
-          files: ./lineage-20.0-20250913-UNOFFICIAL-WayDroidATV_x86_64-minigbm.zip
+            Récupération automatique de la configuration du kernel Liquorix.
+          files: ./lineage-pc-microg-20261203-0803.iso.zst
           make_latest: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
