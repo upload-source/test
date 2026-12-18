@@ -35,18 +35,10 @@ jobs:
             --timeout=60 \
             -O "lineage-pc-microg-20261213-1828.iso" \
             "$URL"
-
-          test -s "lineage-pc-microg-20261213-1828.iso"
-
-          ls -lh "lineage-pc-microg-20261213-1828.iso"
-
       - name: Compresser en Zstandard
         run: |
           zstd -k -T0 --ultra -22 -v \
-            "lineage-pc-microg-20261213-1828.iso" zstd  -v  lineage-pc-microg-20261203-0803.iso
-
-          ls -lh *.iso*
-
+            "lineage-pc-microg-20261213-1828.iso" zstd  lineage-pc-microg-20261203-0803.iso
       - name: Publier Release GitHub
         uses: softprops/action-gh-release@v2
         with:
